@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relative-phase-toffoli"
+version = "0.1.0"
+description = "Qiskit pass that replaces compute/uncompute Toffoli pairs with 3-CNOT relative-phase Toffolis when it is safe"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Guled Mahamoud" }]
+requires-python = ">=3.10"
+dependencies = ["qiskit>=1.3", "numpy"]
+keywords = ["qiskit", "quantum", "compiler", "transpiler", "toffoli"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Source = "https://github.com/GuledMahamoud/heron-compiler-benchmarks/tree/main/relative-phase-toffoli"
+
+[project.entry-points."qiskit.transpiler.init"]
+relative_phase_toffoli = "relative_phase_toffoli.plugin:RelativePhaseToffoliInit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
