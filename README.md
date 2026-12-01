@@ -116,11 +116,20 @@ Smaller outputs are proven equivalent with
 
 ## Relative-phase Toffoli pairs
 
-`toffoli/relative_phase.py` is a standalone Qiskit pass that replaces compute/uncompute Toffoli pairs with
-3-CNOT relative-phase Toffolis when everything in between commutes with the leftover phase. The identity
-is known (Barenco et al. 1995; Maslov 2016); the pass applies it automatically with a numerical safety
-check. On benchmark circuits that contain such pairs it removed up to 41% of two-qubit gates after Qiskit
-level 3. Discussed in Qiskit issue [#3829](https://github.com/Qiskit/qiskit/issues/3829).
+[`relative-phase-toffoli/`](relative-phase-toffoli/) is an installable Qiskit pass that replaces
+compute/uncompute Toffoli pairs with 3-CNOT relative-phase Toffolis when everything in between commutes
+with the leftover phase. The identity is known (Barenco et al. 1995; Maslov 2016); the pass applies it
+automatically with a numerical safety check. On benchmark circuits that contain such pairs it removed up
+to 41% of two-qubit gates after Qiskit level 3. Discussed in Qiskit issue
+[#3829](https://github.com/Qiskit/qiskit/issues/3829).
+
+```
+pip install "git+https://github.com/GuledMahamoud/heron-compiler-benchmarks#subdirectory=relative-phase-toffoli"
+```
+
+Use it as a pass, as a Qiskit init-stage plugin (`init_method="relative_phase_toffoli"`), or before
+`ucc.compile()`; see its [README](relative-phase-toffoli/README.md). `toffoli/relative_phase.py` still works
+as an import path.
 
 ## What's here
 
@@ -129,7 +138,8 @@ level 3. Discussed in Qiskit issue [#3829](https://github.com/Qiskit/qiskit/issu
 | `harness/` | Device targets, the predicted-error model (`damage.py`), equivalence checking (`verify.py`) |
 | `scoring/` | Is an output runnable on the device; metrics; small-circuit checks; IBM access |
 | `frontier/` | `run_frontier.py` (compare compilers on circuits), `random_check.py` (random-input correctness check), `hardware_frontier.py` (real-chip test), `compile_ai_live.py` (AI transpiler on a saved live calibration) |
-| `toffoli/` | The relative-phase Toffoli pass |
+| `relative-phase-toffoli/` | The relative-phase Toffoli pass as an installable package, with tests |
+| `toffoli/` | Old import path for the same pass |
 | `results/` | Reports, compiled circuits (QPY) for every compiler, sources, hardware results |
 
 ## Reproduce or test your own compiler
